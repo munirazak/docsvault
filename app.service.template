@@ -1,0 +1,16 @@
+[Unit]
+Description=__APP_NAME__ Web Application
+After=network.target
+
+[Service]
+Type=simple
+User=__APP_USER__
+Group=__APP_USER__
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=__APP_DIR__/config/.env
+ExecStart=__APP_DIR__/venv/bin/gunicorn -c __APP_DIR__/gunicorn.conf.py wsgi:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

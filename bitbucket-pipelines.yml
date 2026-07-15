@@ -1,0 +1,27 @@
+# Self-hosted runner on AlmaLinux. Labels: self.hosted, linux.shell
+# No SSH required — the runner executes build/deploy directly on the server.
+#
+# Real names/paths are NOT stored here. Provide them via either:
+#   - config/deploy.config on the runner, or
+#   - Bitbucket repository variables: APP_NAME, SERVICE_NAME, DEPLOY_DIR,
+#     APP_USER, ARCHIVE_NAME (Repository settings > Repository variables).
+# See README.md and DEPLOYMENT_NOTES.md for details.
+
+definitions:
+  steps:
+    - step: &build-deploy
+        name: Build and Deploy
+        runs-on:
+          - self.hosted
+          - linux.shell
+        script:
+          - chmod +x scripts/*.sh install.sh start.sh package.sh
+          - bash scripts/validate.sh
+          - bash scripts/deploy.sh
+
+pipelines:
+  branches:
+    main:
+      - step: *build-deploy
+    "feature/**":
+      - step: *build-deploy

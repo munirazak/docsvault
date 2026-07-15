@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+}
+
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 {
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    color: #52606d;
+    margin-top: 0;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+label.full-width,
+fieldset.full-width {
+    grid-column: 1 / -1;
+}
+
+fieldset.option-group {
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+}
+
+fieldset.option-group legend {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0 0.25rem;
+}
+
+.hint {
+    font-weight: 400;
+    color: #52606d;
+    font-size: 0.8rem;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+}
+
+.checkbox-label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 400;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin: 0;
+}
+
+input[type="text"],
+input[type="file"] {
+    font-weight: 400;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th,
+td {
+    padding: 0.65rem;
+    border-bottom: 1px solid #e4e7eb;
+    text-align: left;
+}
+
+.actions a {
+    margin-right: 0.75rem;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.actions a:hover {
+    text-decoration: underline;
+}
+
+.flash-messages {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+}
+
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.flash.success {
+    background: #ecfdf3;
+    color: #027a48;
+}
+
+.flash.error {
+    background: #fef3f2;
+    color: #b42318;
+}
+
+.empty {
+    color: #52606d;
+}
+
+@media (max-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

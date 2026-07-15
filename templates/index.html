@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Document Upload</h1>
+        <p class="subtitle">Upload .txt or .docx files. File content is stored as Base64 in SQLite.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for category, message in messages %}
+                        <li class="flash {{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <section class="card">
+            <h2>Upload New Document</h2>
+            <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <fieldset class="option-group full-width">
+                        <legend>Role <span class="hint">(select one or more)</span></legend>
+                        <div class="checkbox-grid">
+                            {% for option in roles %}
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="role" value="{{ option }}">
+                                    {{ option }}
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    <fieldset class="option-group full-width">
+                        <legend>Execution <span class="hint">(select one or more)</span></legend>
+                        <div class="checkbox-grid">
+                            {% for option in executions %}
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="execution" value="{{ option }}">
+                                    {{ option }}
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    <fieldset class="option-group full-width">
+                        <legend>Topic <span class="hint">(select one or more)</span></legend>
+                        <div class="checkbox-grid">
+                            {% for option in topics %}
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="topic" value="{{ option }}">
+                                    {{ option }}
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    <label class="full-width">
+                        Others
+                        <input type="text" name="others" placeholder="e.g. Others">
+                    </label>
+                    <label class="full-width">
+                        Title
+                        <input type="text" name="title" placeholder="e.g. Title">
+                    </label>
+                    <label class="full-width">
+                        Selected file (.txt, .docx)
+                        <input type="file" name="file" accept=".txt,.docx" required>
+                    </label>
+                </div>
+                <button type="submit">Upload Document</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Stored Documents</h2>
+            {% if files %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Role</th>
+                            <th>Execution</th>
+                            <th>Topic</th>
+                            <th>Others</th>
+                            <th>Title</th>
+                            <th>Filename</th>
+                            <th>Extension</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for file in files %}
+                            <tr>
+                                <td>{{ file.id }}</td>
+                                <td>{{ file.role or "—" }}</td>
+                                <td>{{ file.execution or "—" }}</td>
+                                <td>{{ file.topic or "—" }}</td>
+                                <td>{{ file.others or "—" }}</td>
+                                <td>{{ file.title or "—" }}</td>
+                                <td>{{ file.filename }}</td>
+                                <td>{{ file.extension }}</td>
+                                <td>{{ file.created_at }}</td>
+                                <td class="actions">
+                                    <a href="{{ url_for('download', file_id=file.id) }}">Download</a>
+                                    <a href="{{ url_for('api_file', file_id=file.id) }}" target="_blank">JSON</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty">No documents uploaded yet.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

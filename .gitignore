@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+files.db
+data/
+*.tar.gz
+
+# Private files (also ignored under config/ via config/.gitignore).
+.env
+deploy.config
+
+# Legacy root templates (moved to config/). Ignore leftovers only at repo root.
+/env.example
+/deploy.config.example

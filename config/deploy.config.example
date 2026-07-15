@@ -1,0 +1,25 @@
+# Deployment configuration -- copy to "config/deploy.config" and fill in real values.
+#
+# IMPORTANT: config/deploy.config is gitignored. Never commit real names/paths.
+# This file (config/deploy.config.example) only contains PLACEHOLDERS and is safe to commit.
+#
+# Always quote values. Angle brackets without quotes break bash ("syntax error near
+# unexpected token newline") because < is treated as input redirection.
+#
+# Replace the placeholder text with your real values, for example:
+#   APP_NAME="myapp"
+#   DEPLOY_DIR="/opt/myapp"
+#
+# Where the real values live:
+#   (a) Self-hosted runner: create config/deploy.config on the runner (repo clone), OR
+#   (b) Bitbucket repository variables (Repository settings > Repository variables)
+#       so they are injected as environment variables into the pipeline.
+#
+# All build/deploy scripts read these. If unset, they fall back to a neutral,
+# non-sensitive default (APP_NAME=webapp) so nothing real is hardcoded in the repo.
+
+APP_NAME="<APP_NAME>"
+SERVICE_NAME="<SERVICE_NAME>"
+DEPLOY_DIR="<DEPLOY_DIR>"
+APP_USER="<APP_USER>"
+ARCHIVE_NAME="<APP_NAME>-deploy.tar.gz"
